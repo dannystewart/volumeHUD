@@ -39,23 +39,23 @@ You can uninstall with `brew uninstall volumehud`, which should remove all trace
 I worked hard to ensure the app could function without requiring any permissions. It will request two that are **optional but recommended**.
 
 - **Notifications** are used only to confirm the app has started (and only when launched manually, not as a login item). Feel free to disable if you find them unnecessary.
-- **Accessibility** is needed for full functionality. The app will work without it, but you lose some features:
+- **Device Control and Data Access** (the artist formerly known as Accessibility) is needed for full functionality. The app will work without it, but you lose some features:
   - The system HUD will still appear alongside volumeHUD.
   - The HUD won't appear if you go below 0% or above 100% since it can't use key presses to determine if levels should have changed.
   - Brightness checks may be less reliable since key timing can't be used to check whether a change is user-initiated.
 
-Apart from that, all other features should work.
+Note that as of Apple's obnoxious changes in macOS 27.3, volumeHUD will be listed in their new menu bar hall of shame for "accessing keyboard and mouse." As of now, there is nothing I can do about that, but I will implement a solution when one exists. If it bothers you, feel free to revoke its permissions and accept the reduced functionality.
 
 ## Troubleshooting
 
-If you're experiencing inconsistent behavior, the most likely cause is lack of Accessibility permissions, and the first thing I would recommend is a full reset. The most thorough way to do this is to uninstall and reinstall:
+If you're experiencing inconsistent behavior, the most likely cause is lack of Device Control and Data Access permissions, and the first thing I would recommend is a full reset. The most thorough way to do this is to uninstall and reinstall:
 
 1. Completely quit volumeHUD by opening it a second time and clicking **Quit volumeHUD** or by running `pkill -f volumeHUD`
-2. Open **System Settings** → **Privacy & Security** → **Accessibility**.
+2. Open **System Settings** → **Privacy & Security** → **Device Control and Data Access**.
 3. Find **volumeHUD** in the list, select it, and click the minus (-) button at the bottom. Make sure it's removed from the list.
 4. Assuming you installed with Homebrew, run `brew uninstall volumehud` to remove the login item, the app, and any remaining files.
 5. Run `brew install dannystewart/apps/volumehud` to reinstall.
-6. Reopen **volumeHUD.app**. You should be prompted with "this application has been downloaded from the internet" first, followed by a request for Accessibility permissions.
+6. Reopen **volumeHUD.app**. You should be prompted with "this application has been downloaded from the internet" first, followed by a request for Device Control and Data Access permissions.
 7. Open **System Settings** like it says to do, make sure **volumeHUD** is in the list now, and toggle it on. If it says you'll need to quit and reopen, do that and try again.
 
 Alternatively, you can do the same reset from the command line:
