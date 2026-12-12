@@ -13,7 +13,7 @@
     "editor.detectIndentation": false,
     "editor.formatOnPaste": true,
     "editor.formatOnSave": true,
-    "explorerExclude.backup": {},
+    "explorerExcludeManager.backup": {},
     "files.exclude": {
       ".build": true,
       ".cursor": true,
