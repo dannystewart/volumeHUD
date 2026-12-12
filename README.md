@@ -39,7 +39,7 @@ You can uninstall with `brew uninstall volumehud`, which should remove all trace
 I worked hard to ensure the app could function without requiring any permissions. It will request two that are **optional but recommended**.
 
 - **Notifications** are used only to confirm the app has started (and only when launched manually, not as a login item). Feel free to disable if you find them unnecessary.
-- **Device Control and Data Access** (the artist formerly known as Accessibility) is needed for full functionality. The app will work without it, but you lose some features:
+- **System & App Protection Override** (**Device Control and Data Access** pre-macOS 27.3 and **Accessibility** in macOS 26) is needed for full functionality. The app will work without it, but you lose some features:
   - The system HUD will still appear alongside volumeHUD.
   - The HUD won't appear if you go below 0% or above 100% since it can't use key presses to determine if levels should have changed.
   - Brightness checks may be less reliable since key timing can't be used to check whether a change is user-initiated.
@@ -48,7 +48,9 @@ Note that as of Apple's obnoxious changes in macOS 27.3, volumeHUD will be liste
 
 ## Troubleshooting
 
-If you're experiencing inconsistent behavior, the most likely cause is lack of Device Control and Data Access permissions, and the first thing I would recommend is a full reset. The most thorough way to do this is to uninstall and reinstall:
+If the system HUD still appears alongside volumeHUD and you're on macOS 27.3, first check **System Settings → Privacy & Security → System & App Protection Override**. If volumeHUD isn’t listed, click **+** and select it under **Recently Requested**, or browse to **volumeHUD.app** in Applications. To replace the system HUD, choose **Bypass System Protections**, confirm, then quit and reopen volumeHUD. If it’s already working after upgrading macOS, there’s nothing to reset.
+
+If volumeHUD still behaves inconsistently after you’ve checked the permission for your macOS version, try a full reset. The most thorough way to do this is to uninstall and reinstall:
 
 1. Completely quit volumeHUD by opening it a second time and clicking **Quit volumeHUD** or by running `pkill -f volumeHUD`
 2. Open **System Settings** → **Privacy & Security** → **Device Control and Data Access**.
