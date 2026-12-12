@@ -161,6 +161,13 @@ class AppDelegate: NSObject, NSApplicationDelegate, @preconcurrency UNUserNotifi
 
     /// Open Settings when the app is opened while already running.
     func applicationShouldHandleReopen(_: NSApplication, hasVisibleWindows _: Bool) -> Bool {
+        #if !SANDBOX
+            // The user may have granted permission in System Settings since launch.
+            if mediaKeyInterceptor?.isRunning == false {
+                updateAccessibilityStatus()
+                startMediaKeyInterceptor()
+            }
+        #endif
         settingsWindowController?.open()
         return false
     }

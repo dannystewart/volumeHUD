@@ -71,11 +71,12 @@ final class MediaKeyInterceptor {
     /// Timestamp of last volume change by this interceptor (for coordinating with VolumeMonitor)
     private(set) nonisolated(unsafe) var lastVolumeChangeTime: TimeInterval = 0
 
+    private(set) var isRunning = false
+
     private var eventTap: CFMachPort?
     private var runLoopSource: CFRunLoopSource?
     private var feedbackSoundData: Data?
     private var activeFeedbackPlayers: [AVAudioPlayer] = []
-    private var isRunning = false
 
     /// Whether volume interception is working (resets on device change or app restart)
     private nonisolated(unsafe) var volumeInterceptionWorking = true
