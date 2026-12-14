@@ -91,11 +91,17 @@ final class SettingsWindowController: NSObject {
         )
     }
 
-    @objc private func windowDidBecomeKey(_: Notification) {
+    @objc private func windowDidBecomeKey(_ notification: Notification) {
+        if
+            let settingsWindow = notification.object as? NSWindow,
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+        {
+            settingsWindow.title = "volumeHUD \(version)"
+        }
         guard !hasCenteredWindow else { return }
         hasCenteredWindow = true
-        // Settings can restore its frame after the hosting view attaches. Wait until the
-        // first presentation has finished sizing and positioning the native window.
+        // Settings can restore its frame after the hosting view attaches. Wait until the first
+        // presentation has finished sizing and positioning the native window.
         DispatchQueue.main.async { [weak window] in
             guard let window else { return }
             window.contentView?.layoutSubtreeIfNeeded()
