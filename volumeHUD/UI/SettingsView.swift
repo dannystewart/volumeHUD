@@ -115,7 +115,7 @@ private struct LoginItemSetting: View {
         let onChange: () -> Void
 
         var body: some View {
-            SettingsRow(description: "Show HUD for brightness changes (experimental; built-in display only)") {
+            SettingsRow(description: "Show HUD for brightness changes (built-in display only)") {
                 Toggle("Enable Brightness HUD", isOn: $brightnessEnabled)
                     .onChange(of: brightnessEnabled) { onChange() }
             }
@@ -128,12 +128,13 @@ private struct LoginItemSetting: View {
 private struct AppearanceSection: View {
     @AppStorage(HUDStyle.preferenceKey) private var hudStyle: HUDStyle = .classic
     @AppStorage("volumeHUDFollowsMouse") private var volumeHUDFollowsMouse = true
+    @AppStorage("useRelativePositioning") private var useRelativePositioning = false
 
     let onStyleChange: () -> Void
 
     var body: some View {
         Section("Appearance") {
-            SettingsRow(description: "Use the classic pre-Tahoe style or the modern glass appearance") {
+            SettingsRow(description: "Whether to use the pre-Tahoe UI or the modern glass appearance") {
                 Picker("HUD Style", selection: $hudStyle) {
                     Text("Classic Mac").tag(HUDStyle.classic)
                     Text("Modern Glass").tag(HUDStyle.modern)
@@ -141,10 +142,17 @@ private struct AppearanceSection: View {
                 .onChange(of: hudStyle) { onStyleChange() }
             }
 
-            SettingsRow(description: "Show the HUD on the primary display or the display with the mouse cursor") {
+            SettingsRow(description: "Whether to use the primary display or the display with the mouse cursor") {
                 Picker("HUD Display", selection: $volumeHUDFollowsMouse) {
                     Text("Always Use Primary Display").tag(false)
                     Text("Follow Mouse Cursor").tag(true)
+                }
+            }
+
+            SettingsRow(description: "How to measure the HUD’s distance from the bottom of the screen") {
+                Picker("Position From Bottom", selection: $useRelativePositioning) {
+                    Text("Absolute (Apple Default)").tag(false)
+                    Text("Relative to Screen Size").tag(true)
                 }
             }
         }
