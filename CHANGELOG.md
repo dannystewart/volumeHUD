@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog], and this project adheres to [Semantic
 
 ## [Unreleased]
 
+## [4.1.0] (2026-12-14)
+
+### Added
+
+- Restores the relative HUD positioning option from before version 4.0.
+- Adds the volumeHUD version number to the main window's titlebar.
+
+### Fixed
+
+- Fixes an issue where granting permissions in System Settings while the app was running did not enable media key interception until the app was relaunched.
+
 ## [4.0.1] (2026-11-04)
 
 ### Changed
@@ -329,7 +340,8 @@ Initial release.
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
 
 <!-- Versions -->
-[unreleased]: https://github.com/dannystewart/volumeHUD/compare/v4.0.1...HEAD
+[unreleased]: https://github.com/dannystewart/volumeHUD/compare/v4.1.0...HEAD
+[4.1.0]: https://github.com/dannystewart/volumeHUD/compare/v4.0.1...v4.1.0
 [4.0.1]: https://github.com/dannystewart/volumeHUD/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/dannystewart/volumeHUD/compare/v3.3.4...v4.0.0
 [3.3.4]: https://github.com/dannystewart/volumeHUD/compare/v3.3.3...v3.3.4
